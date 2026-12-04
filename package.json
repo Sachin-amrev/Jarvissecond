@@ -1,0 +1,57 @@
+{
+  "name": "sahil-ai",
+  "productName": "SAHIL AI",
+  "version": "1.0.0",
+  "description": "SAHIL \u2014 a JARVIS-style AI desktop assistant with voice control, Claude-powered brain and real computer control.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "check": "node --check main.js && node --check preload.js && for f in src/main/*.js src/renderer/*.js; do node --check $f || exit 1; done",
+    "dist": "electron-builder",
+    "icon": "electron build/make-icon.js",
+    "install-app": "bash build/install-mac.sh"
+  },
+  "build": {
+    "appId": "ai.sahil.assistant",
+    "productName": "SAHIL AI",
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "package.json"
+    ],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "hardenedRuntime": true,
+      "entitlements": "build/entitlements.mac.plist",
+      "entitlementsInherit": "build/entitlements.mac.plist",
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "SAHIL listens for the wake phrase \"Hello Sahil\" and your voice commands.",
+        "NSAppleEventsUsageDescription": "SAHIL quits applications (for example Chrome) when you ask it to.",
+        "NSScreenCaptureUsageDescription": "SAHIL takes screenshots when you ask it to."
+      },
+      "target": [
+        "dir"
+      ],
+      "icon": "build/icon.png"
+    },
+    "win": {
+      "target": "nsis"
+    },
+    "linux": {
+      "target": "AppImage"
+    },
+    "asarUnpack": [
+      "src/native/**"
+    ]
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.16.0",
+    "systeminformation": "^5.33.31"
+  },
+  "devDependencies": {
+    "electron": "^45.6.0",
+    "electron-builder": "^26.18.0"
+  }
+}

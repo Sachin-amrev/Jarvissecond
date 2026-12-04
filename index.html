@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self' blob:; connect-src 'none'; font-src 'self';" />
+  <title>SAHIL AI SYSTEM</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="booting">
+  <canvas id="bg"></canvas>
+  <div id="transition"><i></i><i></i><i></i><i></i><i></i><span id="transition-name"></span></div>
+  <div class="scanline"></div>
+  <div class="vignette"></div>
+
+  <!-- Boot sequence -->
+  <div id="boot">
+    <div class="boot-inner">
+      <div class="boot-rings"><i></i><i></i><i></i><div class="boot-logo">S.A.H.I.L</div></div>
+      <div class="boot-pct" id="boot-pct">0%</div>
+      <pre id="boot-log"></pre>
+      <div class="boot-bar"><span id="boot-progress"></span></div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="hex">S</div>
+      <div>
+        <h1>SAHIL <span>AI SYSTEM</span></h1>
+        <div class="sub">PERSONAL INTELLIGENCE INTERFACE · BUILD 1.0</div>
+      </div>
+    </div>
+    <div class="top-center">
+      <div class="seg-line"></div>
+      <div id="clock" class="clock">--:--<small>--</small></div>
+      <div class="seg-line flip"></div>
+    </div>
+    <div class="win-controls">
+      <span id="theme-name" class="theme-name">NEXUS</span>
+      <button id="btn-theme" class="icon-btn" title="Switch interface theme">◐</button>
+      <button id="btn-mini" class="icon-btn" title="Mini mode — floating orb">⊙</button>
+      <button id="btn-settings" class="icon-btn" title="Settings">⚙</button>
+      <button id="btn-fullscreen" class="icon-btn" title="Toggle full screen (F11)">⛶</button>
+      <button id="btn-min" class="icon-btn" title="Minimize">—</button>
+      <button id="btn-quit" class="icon-btn danger" title="Shut down SAHIL">⏻</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- LEFT -->
+    <section class="col">
+      <div class="panel">
+        <div class="panel-head"><span>SYSTEM DIAGNOSTICS</span><i></i></div>
+        <div class="gauges">
+          <div class="gauge" id="g-cpu">
+            <svg viewBox="0 0 120 120"><circle class="g-track" cx="60" cy="60" r="50"/><circle class="g-ticks" cx="60" cy="60" r="56"/><circle class="g-fill" cx="60" cy="60" r="50"/></svg>
+            <div class="g-val"><b>0</b><small>%</small></div>
+            <div class="g-label">CPU</div>
+          </div>
+          <div class="gauge" id="g-ram">
+            <svg viewBox="0 0 120 120"><circle class="g-track" cx="60" cy="60" r="50"/><circle class="g-ticks" cx="60" cy="60" r="56"/><circle class="g-fill" cx="60" cy="60" r="50"/></svg>
+            <div class="g-val"><b>0</b><small>%</small></div>
+            <div class="g-label">RAM</div>
+          </div>
+        </div>
+        <canvas id="spark" class="spark"></canvas>
+        <div class="spark-legend"><span class="l-cpu">━ CPU <b id="cpu-now">0%</b></span><span class="l-net">━ NET ↓ <b id="net-down">0</b> ↑ <b id="net-up">0</b></span></div>
+        <div class="kv"><span>MEMORY</span><b id="ram-detail">-- / -- GB</b></div>
+        <div class="kv"><span>POWER</span><b id="bat-text">--</b></div>
+        <div class="bar"><span id="bat-bar"></span></div>
+        <div class="kv"><span>NETWORK</span><b id="net-text">CHECKING…</b></div>
+        <div class="kv"><span>UPTIME</span><b id="uptime">--</b></div>
+        <div class="kv small"><span>HOST</span><b id="host">--</b></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><span>CORE STATUS</span><i></i></div>
+        <div class="status-row"><span class="dot" id="st-voice-dot"></span><span>VOICE</span><b id="st-voice">INITIALIZING</b></div>
+        <div class="status-row"><span class="dot" id="st-ai-dot"></span><span>AI BRAIN</span><b id="st-ai">--</b></div>
+        <div class="status-row"><span class="dot" id="st-stt-dot"></span><span>SPEECH RECOGNITION</span><b id="st-stt">--</b></div>
+        <div class="status-row"><span class="dot" id="st-tts-dot"></span><span>VOICE SYNTH</span><b id="st-tts">--</b></div>
+        <div class="status-row"><span class="dot" id="st-wake-dot"></span><span>WAKE WORD</span><b id="st-wake">--</b></div>
+      </div>
+
+      <div class="panel only-sentinel">
+        <div class="panel-head"><span>SECURITY GRID</span><i></i></div>
+        <div class="shield-row">
+          <svg class="shield" viewBox="0 0 64 72"><path d="M32 3 L58 13 V34 C58 52 46 63 32 69 C18 63 6 52 6 34 V13 Z"/><path class="tick" d="M20 36 L29 45 L45 27"/></svg>
+          <div class="shield-kv">
+            <div class="kv"><span>API KEYS</span><b class="ok">ENCRYPTED</b></div>
+            <div class="kv"><span>RENDERER</span><b class="ok">SANDBOXED</b></div>
+            <div class="kv"><span>COMMANDS</span><b class="ok">ALLOW-LISTED</b></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel grow">
+        <div class="panel-head"><span>QUICK COMMANDS</span><i></i></div>
+        <div class="quick">
+          <button data-cmd="open chrome">◈ Chrome</button>
+          <button data-cmd="open youtube">▶ YouTube</button>
+          <button data-cmd="open google">⌕ Google</button>
+          <button data-cmd="open vs code">⟨/⟩ VS Code</button>
+          <button data-cmd="open notepad">✎ Notepad</button>
+          <button data-cmd="what time is it">◷ Time</button>
+          <button data-cmd="take a screenshot">⧉ Screenshot</button>
+          <button data-cmd="close chrome" class="warn">✕ Close Chrome</button>
+          <button data-cmd="system status report">◉ System report</button>
+          <button data-cmd="daily briefing">☰ Briefing</button>
+          <button data-cmd="new conversation" class="wide dim">↺ Clear memory</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CENTER -->
+    <section class="center">
+      <div id="circuit-layer" class="circuit-layer only-circuit"><svg id="circuit-svg"></svg></div>
+      <div class="core-wrap" id="core-wrap" title="Click to talk">
+        <canvas id="core"></canvas>
+        <div class="core-text">
+          <div class="core-name">SAHIL</div>
+          <div class="core-mode" id="core-mode">STANDBY</div>
+        </div>
+        <div id="ring-cmds" class="ring-cmds only-reactor"></div>
+        <div class="bubble only-reactor"><span id="bubble-text">Standby</span><i></i><i></i><i></i></div>
+      </div>
+      <div class="os-title only-circuit"><b>S.A.H.I.L&nbsp;&nbsp;OS</b><small>SAHIL CONTROL CENTRAL · SECURE AREA</small></div>
+      <div class="big-clock only-reactor" id="big-clock">--:--</div>
+      <div class="state-label" id="state-label">SAY “HELLO SAHIL”</div>
+      <div class="dialog">
+        <div class="line user" id="transcript"><span class="who">YOU</span><span class="txt">—</span></div>
+        <div class="line ai" id="response"><span class="who">SAHIL</span><span class="txt">Systems online.</span></div>
+      </div>
+      <canvas id="wave"></canvas>
+    </section>
+
+    <!-- RIGHT -->
+    <section class="col">
+      <div class="panel">
+        <div class="panel-head"><span>CHRONO</span><i></i></div>
+        <div class="date-big" id="date-day">--</div>
+        <div class="date-sub" id="date-full">--</div>
+        <div class="wx" id="wx">
+          <div class="wx-now">
+            <span class="wx-icon" id="wx-icon">🌡️</span>
+            <div class="wx-main"><b id="wx-temp">--°</b><small id="wx-label">Set your city in ⚙ Settings</small></div>
+            <div class="wx-meta" id="wx-meta"></div>
+          </div>
+          <div class="wx-days" id="wx-days"></div>
+        </div>
+        <div class="timers" id="timers"></div>
+        <div class="radar-mini hidden-field"><canvas id="radar"></canvas></div>
+      </div>
+      <div class="panel only-sentinel">
+        <div class="panel-head"><span>GLOBAL UPLINK</span><i></i></div>
+        <div class="worldmap"><canvas id="worldmap"></canvas></div>
+      </div>
+      <div class="panel only-circuit">
+        <div class="panel-head"><span>VOICE PRINT SCANNER</span><i></i></div>
+        <div class="fp-wrap">
+          <svg id="fingerprint" viewBox="0 0 100 120"></svg>
+          <div class="fp-info"><b id="fp-status">STANDBY</b><small>AUTHORIZED USER</small><span id="fp-user">SIR</span><small>RESTRICTED AREA</small></div>
+        </div>
+      </div>
+      <div class="panel grow">
+        <div class="panel-head tabs">
+          <button class="tab active" data-tab="terminal">TERMINAL</button>
+          <button class="tab" data-tab="procs">PROCESSES</button>
+          <button class="tab" data-tab="memory">MEMORY</button><i></i>
+        </div>
+        <div class="terminal tab-body" id="terminal"></div>
+        <div class="procs tab-body hidden-field" id="procs"></div>
+        <div class="memory tab-body hidden-field" id="memory">
+          <div id="memory-list"></div>
+          <button id="btn-mem-clear" class="btn-ghost small">ERASE LONG-TERM MEMORY</button>
+        </div>
+      </div>
+      <div class="panel grow">
+        <div class="panel-head"><span>CONVERSATION LOG</span><i></i></div>
+        <div class="history" id="history"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="cmdbar">
+    <button id="btn-mic" class="mic-btn" title="Microphone on/off">🎙</button>
+    <button id="btn-talk" class="talk-btn" title="Talk now (⌘/Ctrl + Shift + Space)">TALK</button>
+    <div class="cmd-input">
+      <span class="prompt">SAHIL&gt;</span>
+      <input id="cmd" type="text" autocomplete="off" spellcheck="false" placeholder="Type a command or ask anything… (e.g. search Google for JavaScript tutorials)" />
+    </div>
+    <button id="btn-send" class="send-btn">EXECUTE</button>
+    <button id="btn-voice-out" class="icon-btn" title="Voice replies on/off">🔊</button>
+  </footer>
+
+  <!-- Permission prompt -->
+  <div id="confirm" class="modal hidden">
+    <div class="modal-card warn-card">
+      <div class="panel-head"><span>⚠ AUTHORIZATION REQUIRED</span><i></i></div>
+      <p id="confirm-msg"></p>
+      <p class="hint">Click, or say “yes” / “no” (हाँ / नहीं)</p>
+      <div class="modal-actions">
+        <button id="confirm-deny" class="btn-ghost">DENY</button>
+        <button id="confirm-allow" class="btn-primary">AUTHORIZE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings -->
+  <div id="settings" class="modal hidden">
+    <div class="modal-card settings-card">
+      <div class="panel-head"><span>⚙ CONFIGURATION</span><i></i></div>
+      <form id="settings-form">
+        <div class="form-grid">
+          <fieldset>
+            <legend>AI BRAIN (CLAUDE)</legend>
+            <label>Anthropic API key <input type="password" name="anthropicKey" autocomplete="off" /></label>
+            <label>Model
+              <select name="model">
+                <option value="claude-opus-5-5">Claude Opus 5.5 (default)</option>
+                <option value="claude-sonnet-5-5">Claude Sonnet 5.5</option>
+                <option value="claude-haiku-5-5">Claude Haiku 5.5</option>
+              </select>
+            </label>
+            <label>Reasoning effort
+              <select name="effort">
+                <option value="low">Low — fastest replies</option>
+                <option value="medium">Medium</option>
+                <option value="high">High — deeper thinking</option>
+              </select>
+            </label>
+            <label>How SAHIL addresses you <input type="text" name="userTitle" maxlength="30" /></label>
+          </fieldset>
+
+          <fieldset>
+            <legend>SPEECH RECOGNITION</legend>
+            <label>Provider
+              <select name="sttProvider">
+                <option value="mac">Mac on-device (free, offline, no key)</option>
+                <option value="openai">OpenAI Whisper</option>
+                <option value="groq">Groq Whisper (fast, free tier)</option>
+                <option value="custom">Custom OpenAI-compatible</option>
+              </select>
+            </label>
+            <label class="mac-only">Language
+              <select name="sttLanguage">
+                <option value="auto">Auto — English + Hindi</option>
+                <option value="en">English (India)</option>
+                <option value="hi">Hindi</option>
+              </select>
+            </label>
+            <label class="cloud-only">Speech API key <input type="password" name="sttKey" autocomplete="off" /></label>
+            <label class="custom-only">Base URL <input type="text" name="sttBaseUrl" placeholder="https://…/v1" /></label>
+            <label class="custom-only">Model <input type="text" name="sttModel" placeholder="whisper-1" /></label>
+            <label class="check"><input type="checkbox" name="wakeWordEnabled" /> Always listen for “Hello Sahil”</label>
+            <label>Mic sensitivity <input type="range" name="micSensitivity" min="0" max="1" step="0.05" /></label>
+            <label>Stay in conversation for (sec) <input type="number" name="conversationTimeoutSec" min="5" max="300" /></label>
+          </fieldset>
+
+          <fieldset>
+            <legend>VOICE OUTPUT</legend>
+            <label>Voice engine
+              <select name="ttsProvider">
+                <option value="system">System voices (free, offline)</option>
+                <option value="openai">OpenAI neural voice (realistic)</option>
+              </select>
+            </label>
+            <label class="tts-openai">OpenAI key for voice <input type="password" name="ttsKey" autocomplete="off" placeholder="Uses speech key if OpenAI" /></label>
+            <label class="tts-openai">OpenAI voice
+              <select name="ttsVoice">
+                <option>onyx</option><option>ash</option><option>echo</option><option>sage</option><option>verse</option>
+                <option>ballad</option><option>alloy</option><option>coral</option><option>fable</option><option>nova</option><option>shimmer</option>
+              </select>
+            </label>
+            <label class="tts-system">System voice <select name="systemVoiceName"></select></label>
+            <button type="button" id="btn-test-voice" class="btn-ghost">TEST VOICE</button>
+          </fieldset>
+
+          <fieldset>
+            <legend>INTERFACE &amp; WIDGETS</legend>
+            <label>Your city (for weather) <input type="text" name="weatherCity" maxlength="80" placeholder="e.g. Mumbai" /></label>
+            <label>Temperature unit
+              <select name="tempUnit"><option value="celsius">Celsius °C</option><option value="fahrenheit">Fahrenheit °F</option></select>
+            </label>
+            <label class="check"><input type="checkbox" name="memoryEnabled" /> Long-term memory (remembers you across restarts)</label>
+            <label class="check"><input type="checkbox" name="proactiveAlerts" /> Speak alerts (low battery, internet drop, high CPU)</label>
+            <label class="check"><input type="checkbox" name="startupBriefing" /> Daily briefing when SAHIL starts</label>
+            <label class="check"><input type="checkbox" name="launchAtLogin" /> Start SAHIL when I log in (installed app)</label>
+            <label>Theme
+              <select name="theme">
+                <option value="nexus">NEXUS — holographic core</option>
+                <option value="sentinel">SENTINEL — radar command</option>
+                <option value="reactor">REACTOR — blue holo deck</option>
+                <option value="circuit">CIRCUIT — control central</option>
+                <option value="workshop">WORKSHOP — Stark-style hologram lab</option>
+              </select>
+            </label>
+            <label class="check"><input type="checkbox" name="soundEffects" /> Sound effects</label>
+            <label class="check"><input type="checkbox" name="startFullscreen" /> Start in full screen</label>
+            <p class="note">Keys are encrypted with your OS keychain and stay in the main process — the interface never sees them. Leave a key field blank to keep the saved one.</p>
+          </fieldset>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="settings-cancel" class="btn-ghost">CANCEL</button>
+          <button type="submit" class="btn-primary">SAVE CONFIGURATION</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="sfx.js"></script>
+  <script src="hud.js"></script>
+  <script src="audio.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

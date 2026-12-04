@@ -1,0 +1,29 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: transparent; overflow: hidden; height: 100%; }
+body {
+  -webkit-app-region: drag;
+  font-family: "SF Mono", Menlo, Consolas, monospace;
+  display: flex; flex-direction: column; align-items: center; padding-top: 6px;
+  user-select: none; color: #bfefff;
+}
+.orb { position: relative; width: 190px; height: 190px; }
+#c { position: absolute; inset: 0; width: 100%; height: 100%; }
+#expand {
+  -webkit-app-region: no-drag;
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: 84px; height: 84px; border-radius: 50%; border: none; cursor: pointer;
+  background: transparent; color: #eaffff; font-family: "Avenir Next Condensed", "Segoe UI", sans-serif;
+  font-size: 13px; letter-spacing: 0.35em; padding-left: 0.35em; text-shadow: 0 0 8px #00e5ff, 0 0 18px #00e5ff;
+}
+#expand:hover { background: radial-gradient(circle, rgba(0, 229, 255, 0.25), transparent 70%); }
+.label {
+  margin-top: 2px; padding: 3px 10px; font-size: 9px; letter-spacing: 0.35em;
+  color: #00e5ff; text-shadow: 0 0 8px #00e5ff;
+  background: rgba(1, 8, 20, 0.85); border: 1px solid rgba(0, 229, 255, 0.4);
+}
+.text {
+  margin-top: 4px; max-width: 210px; padding: 4px 8px; font-size: 10px; line-height: 1.4; text-align: center;
+  background: rgba(1, 8, 20, 0.8); border-left: 2px solid #00e5ff;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.text:empty { display: none; }
